@@ -3,28 +3,17 @@ import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createTrackerFetcher } from './trackerService.js';
+import { createTrackerFetcher, loadTrackerConfig } from './trackerService.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 
 function loadConfig() {
-  const appsScriptUri = process.env.APPS_SCRIPT_URI?.trim();
-
-  if (!appsScriptUri) {
-    throw new Error('Missing APPS_SCRIPT_URI in environment.');
-  }
-
-  const rawCacheTtl = Number(process.env.CACHE_TTL_MS);
   return {
     port: Number(process.env.PORT) || 3001,
     nodeEnv: process.env.NODE_ENV || 'development',
-    appsScriptUri,
-    appsScriptApiKey: process.env.APPS_SCRIPT_API_KEY?.trim() || '',
-    appsScriptApiKeyParam: process.env.APPS_SCRIPT_API_KEY_PARAM?.trim() || 'apiKey',
-    sheetTimeZone: process.env.SHEET_TIMEZONE?.trim() || 'Asia/Kolkata',
-    cacheTtlMs: Number.isFinite(rawCacheTtl) && rawCacheTtl >= 0 ? rawCacheTtl : 30000,
+    ...loadTrackerConfig(process.env),
   };
 }
 

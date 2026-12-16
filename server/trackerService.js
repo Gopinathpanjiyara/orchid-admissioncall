@@ -278,6 +278,27 @@ export function normalizeTrackerPayload(raw, { sheetTimeZone = 'Asia/Kolkata' } 
   };
 }
 
+function cleanEnvValue(value) {
+  if (typeof value !== 'string') return '';
+  return value.trim().replace(/^['"]|['"]$/g, '').trim();
+}
+
+export function loadTrackerConfig(env = process.env) {
+  const appsScriptUri = cleanEnvValue(env.APPS_SCRIPT_URI);
+  if (!appsScriptUri) {
+    throw new Error('Missing APPS_SCRIPT_URI in environment.');
+  }
+
+  const rawCacheTtl = Number(cleanEnvValue(env.CACHE_TTL_MS));
+  return {
+    appsScriptUri,
+    appsScriptApiKey: cleanEnvValue(env.APPS_SCRIPT_API_KEY),
+    appsScriptApiKeyParam: cleanEnvValue(env.APPS_SCRIPT_API_KEY_PARAM) || 'apiKey',
+    sheetTimeZone: cleanEnvValue(env.SHEET_TIMEZONE) || 'Asia/Kolkata',
+    cacheTtlMs: Number.isFinite(rawCacheTtl) && rawCacheTtl >= 0 ? rawCacheTtl : 30000,
+  };
+}
+
 export function createTrackerFetcher(config) {
   let cached = null;
   let inFlightPromise = null;

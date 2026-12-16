@@ -43,7 +43,7 @@ export default function App() {
       const res = await fetch(url);
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(data.error || 'Failed to load admission call data.');
+        setError(data.error || `Failed to load admission call data (HTTP ${res.status}).`);
         return;
       }
       setPayload(data);

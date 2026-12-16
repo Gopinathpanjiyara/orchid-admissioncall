@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import {
   buildUpstreamUrl,
+  loadTrackerConfig,
   normalizeTrackerPayload,
 } from '../server/trackerService.js';
 import { createApp } from '../server/index.js';
+import callsHandler from '../api/calls.js';
 
 test('buildUpstreamUrl enforces HTTPS and appends optional API key', () => {
   const url = buildUpstreamUrl(
@@ -175,6 +177,71 @@ test('API proxy serves /api/calls directly while hiding upstream URI and passing
     assert.equal(receivedHeaderKey, 'upstream-secret-token');
   } finally {
     await new Promise((resolve) => apiServer.close(resolve));
+    await new Promise((resolve) => upstreamServer.close(resolve));
+  }
+});
+
+test('loadTrackerConfig strips quotes and Vercel api/calls handler serves data cleanly', async () => {
+  const cfg = loadTrackerConfig({
+    APPS_SCRIPT_URI: ' "https://script.google.com/macros/s/demo/exec" ',
+    APPS_SCRIPT_API_KEY: "'my-key'",
+    CACHE_TTL_MS: '0',
+  });
+  assert.equal(cfg.appsScriptUri, 'https://script.google.com/macros/s/demo/exec');
+  assert.equal(cfg.appsScriptApiKey, 'my-key');
+  assert.equal(cfg.cacheTtlMs, 0);
+
+  const mockUpstreamPayload = {
+    sheet: 'Daily Tracker',
+    columns: ['Date', 'Counsellor Name', 'Total Dials'],
+    rows: [['2026-12-16', 'Aditi Sharma', 40]],
+  };
+  const upstreamServer = http.createServer((_req, res) => {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify(mockUpstreamPayload));
+  });
+  await new Promise((resolve) => upstreamServer.listen(0, '127.0.0.1', resolve));
+  const upstreamPort = upstreamServer.address().port;
+
+  const prevUri = process.env.APPS_SCRIPT_URI;
+  const prevTtl = process.env.CACHE_TTL_MS;
+  process.env.APPS_SCRIPT_URI = `http://127.0.0.1:${upstreamPort}/exec`;
+  process.env.CACHE_TTL_MS = '0';
+
+  function createMockRes() {
+    return {
+      statusCode: 200,
+      headers: {},
+      body: null,
+      setHeader(k, v) {
+        this.headers[k] = v;
+      },
+      status(code) {
+        this.statusCode = code;
+        return this;
+      },
+      json(data) {
+        this.body = data;
+        return this;
+      },
+    };
+  }
+
+  try {
+    const postRes = createMockRes();
+    await callsHandler({ method: 'POST', query: {} }, postRes);
+    assert.equal(postRes.statusCode, 405);
+
+    const getRes = createMockRes();
+    await callsHandler({ method: 'GET', query: {} }, getRes);
+    assert.equal(getRes.statusCode, 200);
+    assert.equal(getRes.body.records[0].totalDials, 40);
+    assert.equal(JSON.stringify(getRes.body).includes(`127.0.0.1:${upstreamPort}`), false);
+  } finally {
+    if (prevUri === undefined) delete process.env.APPS_SCRIPT_URI;
+    else process.env.APPS_SCRIPT_URI = prevUri;
+    if (prevTtl === undefined) delete process.env.CACHE_TTL_MS;
+    else process.env.CACHE_TTL_MS = prevTtl;
     await new Promise((resolve) => upstreamServer.close(resolve));
   }
 });
