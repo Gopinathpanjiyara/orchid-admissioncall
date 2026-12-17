@@ -37,14 +37,14 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
       label: 'Connected Calls',
       value: summary.connectedCalls,
       rateLabel: `${calcRate(summary.connectedCalls, summary.totalDials)}% connect`,
-      barColor: 'bg-[#4f5db3]',
+      barColor: 'bg-[#4a5494]',
       pct: calcRate(summary.connectedCalls, summary.totalDials),
     },
     {
       label: 'Interested Leads',
       value: summary.interestedLeads,
       rateLabel: `${calcRate(summary.interestedLeads, summary.connectedCalls)}% of connected`,
-      barColor: 'bg-amber-500',
+      barColor: 'bg-[#7f84aa]',
       pct: calcRate(summary.interestedLeads, summary.totalDials),
     },
     {
@@ -61,21 +61,21 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
   return (
     <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
       {/* Daily Performance Chart */}
-      <div className="lg:col-span-7 bg-white border border-[#cfd1df]/80 rounded-2xl p-5 shadow-2xs flex flex-col">
+      <div className="lg:col-span-7 bg-white border border-[#cfd1df] rounded-2xl p-5 shadow-2xs flex flex-col">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
-            <h2 className="text-sm font-semibold text-[#273070]">Daily Call & Conversion Trend</h2>
-            <p className="text-xs text-slate-500">
+            <h2 className="text-sm font-bold text-[#273070]">Daily Call &amp; Conversion Trend</h2>
+            <p className="text-xs text-[#4a5494]">
               Dials, connected calls, and interested leads per day
             </p>
           </div>
-          <div className="flex items-center gap-3 text-[11px] text-slate-600">
+          <div className="flex items-center gap-3 text-[11px] font-medium text-[#273070]">
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-xs bg-[#273070]" />
               Total Dials
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-xs bg-[#5a67b8]" />
+              <span className="w-2.5 h-2.5 rounded-xs bg-[#7f84aa]" />
               Connected
             </span>
             <span className="inline-flex items-center gap-1.5">
@@ -86,7 +86,7 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
         </div>
 
         {dailySeries.length === 0 ? (
-          <div className="flex-1 min-h-[220px] flex items-center justify-center text-sm text-slate-400">
+          <div className="flex-1 min-h-[220px] flex items-center justify-center text-sm text-[#8f93b4]">
             No call data matches the active filters.
           </div>
         ) : (
@@ -105,14 +105,14 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
                     y1={tick.y}
                     x2={chartWidth - padRight}
                     y2={tick.y}
-                    stroke="#e2e8f0"
+                    stroke="#cfd1df"
                     strokeDasharray={tick.ratio === 0 ? undefined : '3 3'}
                   />
                   <text
                     x={padLeft - 8}
                     y={tick.y + 4}
                     textAnchor="end"
-                    className="fill-slate-400 text-[10px] tabular-nums"
+                    className="fill-[#4a5494] text-[10px] tabular-nums"
                   >
                     {tick.value}
                   </text>
@@ -128,7 +128,7 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
 
                 const bars = [
                   { val: day.totalDials, color: '#273070' },
-                  { val: day.connectedCalls, color: '#5a67b8' },
+                  { val: day.connectedCalls, color: '#7f84aa' },
                   { val: day.interestedLeads, color: '#32b34a' },
                 ];
                 const groupWidth = bars.length * barWidth + (bars.length - 1) * gap;
@@ -148,7 +148,7 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
                       width={Math.max(0, slotWidth - 8)}
                       height={plotHeight}
                       rx={8}
-                      fill={isHovered ? '#f1f5f9' : 'transparent'}
+                      fill={isHovered ? '#eef0f8' : 'transparent'}
                     />
 
                     {bars.map((b, bIdx) => {
@@ -172,7 +172,7 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
                             x={x + barWidth / 2}
                             y={y - 5}
                             textAnchor="middle"
-                            className="fill-slate-600 text-[9px] font-medium tabular-nums"
+                            className="fill-[#273070] text-[9px] font-semibold tabular-nums"
                           >
                             {b.val}
                           </text>
@@ -184,7 +184,7 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
                       x={centerX}
                       y={chartHeight - 14}
                       textAnchor="middle"
-                      className="fill-slate-600 text-[10px] font-medium"
+                      className="fill-[#273070] text-[10px] font-semibold"
                     >
                       {day.label}
                     </text>
@@ -194,10 +194,10 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
             </svg>
 
             {/* Hover summary strip */}
-            <div className="mt-2 min-h-[34px] rounded-xl bg-slate-50 border border-slate-200/70 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <div className="mt-2 min-h-[34px] rounded-xl bg-[#eef0f8]/70 border border-[#cfd1df] px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#273070]">
               {hoveredDay ? (
                 <>
-                  <span className="font-medium text-slate-800">
+                  <span className="font-semibold">
                     {hoveredDay.label} ({hoveredDay.counsellorCount}{' '}
                     {hoveredDay.counsellorCount === 1 ? 'counsellor' : 'counsellors'})
                   </span>
@@ -205,13 +205,13 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
                     <span>Connect: {hoveredDay.connectRate}%</span>
                     <span>Admissions: {hoveredDay.admissionsDone}</span>
                     <span>Pending: {hoveredDay.pendingAdmissions}</span>
-                    <span className="font-medium text-[#238636]">
+                    <span className="font-semibold text-[#228736]">
                       Rev: {formatCurrency(hoveredDay.revenueGenerated)}
                     </span>
                   </div>
                 </>
               ) : (
-                <span className="text-slate-400">
+                <span className="text-[#4a5494]">
                   Hover a day column to inspect admissions and revenue breakdown.
                 </span>
               )}
@@ -221,14 +221,14 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
       </div>
 
       {/* Conversion Funnel */}
-      <div className="lg:col-span-5 bg-white border border-[#cfd1df]/80 rounded-2xl p-5 shadow-2xs flex flex-col justify-between">
+      <div className="lg:col-span-5 bg-white border border-[#cfd1df] rounded-2xl p-5 shadow-2xs flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between gap-2 mb-4">
             <div>
-              <h2 className="text-sm font-semibold text-[#273070]">Admission Call Funnel</h2>
-              <p className="text-xs text-slate-500">Stage progression & yield from dials</p>
+              <h2 className="text-sm font-bold text-[#273070]">Admission Call Funnel</h2>
+              <p className="text-xs text-[#4a5494]">Stage progression &amp; yield from dials</p>
             </div>
-            <span className="px-2.5 py-1 rounded-full bg-[#eaf8ed] text-[#238636] border border-[#32b34a]/30 text-[11px] font-medium tabular-nums">
+            <span className="px-2.5 py-1 rounded-full bg-[#eaf8ed] text-[#228736] border border-[#32b34a]/35 text-[11px] font-semibold tabular-nums">
               {summary.overallDialToAdmissionRate}% net yield
             </span>
           </div>
@@ -237,15 +237,15 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
             {funnelStages.map((stage) => (
               <div key={stage.label}>
                 <div className="flex items-center justify-between text-xs mb-1">
-                  <span className="font-medium text-slate-700">{stage.label}</span>
+                  <span className="font-semibold text-[#273070]">{stage.label}</span>
                   <div className="flex items-center gap-2 tabular-nums">
-                    <span className="text-slate-400 text-[11px]">{stage.rateLabel}</span>
-                    <span className="font-semibold text-slate-900">
+                    <span className="text-[#4a5494] text-[11px]">{stage.rateLabel}</span>
+                    <span className="font-bold text-[#273070]">
                       {formatNumber(stage.value)}
                     </span>
                   </div>
                 </div>
-                <div className="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                <div className="h-2.5 w-full bg-[#eef0f8] rounded-full overflow-hidden">
                   <div
                     className={`h-full rounded-full ${stage.barColor} transition-all duration-300`}
                     style={{
@@ -258,22 +258,22 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
           </div>
         </div>
 
-        <div className="mt-5 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-xl bg-[#f5f7fb] p-2.5">
-            <div className="text-[11px] text-slate-500">Not Responded</div>
-            <div className="text-sm font-semibold text-[#273070] tabular-nums mt-0.5">
+        <div className="mt-5 pt-4 border-t border-[#cfd1df]/70 grid grid-cols-3 gap-2 text-center">
+          <div className="rounded-xl bg-[#eef0f8]/80 p-2.5 border border-[#cfd1df]/50">
+            <div className="text-[11px] text-[#4a5494]">Not Responded</div>
+            <div className="text-sm font-bold text-[#273070] tabular-nums mt-0.5">
               {formatNumber(summary.notResponded)}
             </div>
           </div>
-          <div className="rounded-xl bg-[#f5f7fb] p-2.5">
-            <div className="text-[11px] text-slate-500">Pending Adm.</div>
-            <div className="text-sm font-semibold text-amber-700 tabular-nums mt-0.5">
+          <div className="rounded-xl bg-[#eef0f8]/80 p-2.5 border border-[#cfd1df]/50">
+            <div className="text-[11px] text-[#4a5494]">Pending Adm.</div>
+            <div className="text-sm font-bold text-[#273070] tabular-nums mt-0.5">
               {formatNumber(summary.pendingAdmissions)}
             </div>
           </div>
-          <div className="rounded-xl bg-[#eaf8ed]/60 p-2.5">
-            <div className="text-[11px] text-slate-500">Fee Collection</div>
-            <div className="text-sm font-semibold text-[#238636] tabular-nums mt-0.5">
+          <div className="rounded-xl bg-[#eaf8ed] p-2.5 border border-[#32b34a]/30">
+            <div className="text-[11px] text-[#228736]">Fee Collection</div>
+            <div className="text-sm font-bold text-[#228736] tabular-nums mt-0.5">
               {summary.collectionRate}%
             </div>
           </div>

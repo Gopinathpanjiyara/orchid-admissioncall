@@ -2,16 +2,21 @@
 
 @theme {
   --color-orchid-navy: #273070;
-  --color-orchid-navy-dark: #1d2458;
+  --color-orchid-navy-dark: #1b2254;
+  --color-orchid-navy-mid: #4a5494;
+  --color-orchid-navy-muted: #8f93b4;
+  --color-orchid-navy-border: #cfd1df;
   --color-orchid-navy-soft: #eef0f8;
   --color-orchid-green: #32b34a;
-  --color-orchid-green-dark: #238636;
+  --color-orchid-green-dark: #228736;
   --color-orchid-green-soft: #eaf8ed;
 }
 
 @layer base {
   body {
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #eef0f8;
+    color: #1b2254;
   }
 }
 

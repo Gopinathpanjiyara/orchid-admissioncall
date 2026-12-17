@@ -53,12 +53,10 @@ export default function App() {
     }
   }, []);
 
-  // Load tracker data immediately on mount (direct entry)
   useEffect(() => {
     loadCalls();
   }, [loadCalls]);
 
-  // Optional auto-refresh timer
   useEffect(() => {
     if (!autoRefreshSec) return undefined;
     const timer = setInterval(() => {
@@ -96,94 +94,112 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f7fb] text-slate-900">
-      {/* Top Navigation Header */}
-      <header className="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-t-4 border-t-[#273070] border-b border-[#cfd1df]/70 shadow-2xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3.5">
-            <img
-              src="/orchid-logo.png"
-              alt="Orchid University"
-              className="h-11 sm:h-12 w-auto object-contain shrink-0"
-            />
-            <div className="hidden sm:block h-8 w-px bg-[#cfd1df]" aria-hidden="true" />
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-base sm:text-lg font-semibold text-[#273070] tracking-tight">
+    <div className="min-h-screen bg-[#eef0f8] text-[#1b2254]">
+      {/* Brand Header: White Logo Bar + Orchid Navy Action Ribbon */}
+      <header className="sticky top-0 z-20 shadow-sm">
+        <div className="bg-white border-b border-[#cfd1df]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3.5">
+              <img
+                src="/orchid-logo.png"
+                alt="Orchid University"
+                className="h-11 sm:h-12 w-auto object-contain shrink-0"
+              />
+              <div className="hidden sm:block h-8 w-px bg-[#cfd1df]" aria-hidden="true" />
+              <div>
+                <h1 className="text-base sm:text-lg font-bold text-[#273070] tracking-tight">
                   Admission Call Tracker
                 </h1>
-                <span
-                  title="Source URI is secured server-side and never exposed to the browser"
-                  className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#eaf8ed] text-[#238636] border border-[#32b34a]/30"
-                >
-                  <ShieldCheck className="w-3 h-3 text-[#32b34a]" />
-                  Secured Proxy
-                </span>
-              </div>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-slate-500">
-                <span>
-                  Sheet:{' '}
-                  <strong className="font-medium text-[#273070]">
-                    {payload?.sheet || 'Daily Tracker'}
-                  </strong>
-                </span>
-                {payload?.meta?.fetchedAt && (
-                  <span>Last synced: {formatTimestamp(payload.meta.fetchedAt)}</span>
-                )}
+                <p className="text-[11px] text-[#4a5494] font-medium">
+                  Admissions Calling &amp; Conversion Analytics
+                </p>
               </div>
             </div>
-          </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 bg-[#eef0f8]/70 border border-[#cfd1df] rounded-xl px-2.5 py-1.5">
-              <span>Auto:</span>
-              <select
-                value={autoRefreshSec}
-                onChange={(e) => setAutoRefreshSec(Number(e.target.value))}
-                aria-label="Auto refresh interval"
-                className="bg-transparent font-medium text-[#273070] focus:outline-none cursor-pointer"
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                title="Source URI is secured server-side and never exposed to the browser"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#eaf8ed] text-[#228736] border border-[#32b34a]/40"
               >
-                <option value={0}>Off</option>
-                <option value={30}>30s</option>
-                <option value={60}>1m</option>
-                <option value={300}>5m</option>
-              </select>
-            </label>
+                <ShieldCheck className="w-3.5 h-3.5 text-[#32b34a]" />
+                Secured Proxy
+              </span>
+            </div>
+          </div>
+        </div>
 
-            <button
-              type="button"
-              onClick={() => loadCalls({ forceRefresh: true })}
-              disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#273070] hover:bg-[#1d2458] disabled:opacity-60 text-white text-xs font-medium shadow-2xs transition cursor-pointer"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-              <span>{loading ? 'Syncing...' : 'Refresh'}</span>
-            </button>
+        {/* Orchid Deep Navy Control Ribbon with Green Accent Bottom */}
+        <div className="bg-[#273070] text-white border-b-[3px] border-b-[#32b34a]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+              <span className="inline-flex items-center gap-1.5 text-[#cfd1df]">
+                <span className="w-2 h-2 rounded-full bg-[#32b34a]" />
+                Sheet:{' '}
+                <strong className="font-semibold text-white">
+                  {payload?.sheet || 'Daily Tracker'}
+                </strong>
+              </span>
+              {payload?.meta?.fetchedAt && (
+                <span className="text-[#cfd1df]">
+                  Last synced:{' '}
+                  <strong className="font-medium text-white">
+                    {formatTimestamp(payload.meta.fetchedAt)}
+                  </strong>
+                </span>
+              )}
+            </div>
 
-            <button
-              type="button"
-              onClick={() => exportRecordsToCsv(filteredRecords)}
-              disabled={filteredRecords.length === 0}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-[#eaf8ed] disabled:opacity-50 border border-[#cfd1df] hover:border-[#32b34a]/50 text-[#273070] hover:text-[#238636] text-xs font-medium transition cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Export CSV</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="inline-flex items-center gap-1.5 text-xs text-[#eef0f8] bg-[#1b2254] border border-[#4a5494] rounded-xl px-2.5 py-1.5">
+                <span>Auto:</span>
+                <select
+                  value={autoRefreshSec}
+                  onChange={(e) => setAutoRefreshSec(Number(e.target.value))}
+                  aria-label="Auto refresh interval"
+                  className="bg-transparent font-semibold text-white focus:outline-none cursor-pointer [&>option]:text-[#1b2254]"
+                >
+                  <option value={0}>Off</option>
+                  <option value={30}>30s</option>
+                  <option value={60}>1m</option>
+                  <option value={300}>5m</option>
+                </select>
+              </label>
+
+              <button
+                type="button"
+                onClick={() => loadCalls({ forceRefresh: true })}
+                disabled={loading}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#32b34a] hover:bg-[#228736] disabled:opacity-60 text-white text-xs font-semibold shadow-xs transition cursor-pointer"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+                <span>{loading ? 'Syncing...' : 'Refresh'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => exportRecordsToCsv(filteredRecords)}
+                disabled={filteredRecords.length === 0}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-40 border border-white/25 text-white text-xs font-medium transition cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Export CSV</span>
+              </button>
+            </div>
           </div>
         </div>
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-5">
         {error && (
-          <div className="flex items-center justify-between gap-3 rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs text-rose-700">
+          <div className="flex items-center justify-between gap-3 rounded-2xl bg-[#273070] text-white border-l-4 border-l-[#32b34a] px-4 py-3 text-xs shadow-xs">
             <div className="flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 shrink-0" />
+              <AlertTriangle className="w-4 h-4 shrink-0 text-[#32b34a]" />
               <span>{error}</span>
             </div>
             <button
               type="button"
               onClick={() => loadCalls({ forceRefresh: true })}
-              className="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-medium hover:bg-rose-700 cursor-pointer"
+              className="px-2.5 py-1 rounded-lg bg-[#32b34a] text-white font-semibold hover:bg-[#228736] cursor-pointer"
             >
               Retry
             </button>
@@ -191,16 +207,16 @@ export default function App() {
         )}
 
         {(payload?.meta?.dataQualityWarnings > 0 || payload?.meta?.skippedSummaryRows > 0) && (
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl bg-amber-50 border border-amber-200/80 px-4 py-2.5 text-xs text-amber-800">
-            <div className="flex items-center gap-2 font-medium">
-              <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600" />
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl bg-white border border-[#273070]/30 border-l-4 border-l-[#273070] px-4 py-2.5 text-xs text-[#273070]">
+            <div className="flex items-center gap-2 font-semibold">
+              <AlertTriangle className="w-4 h-4 shrink-0 text-[#32b34a]" />
               <span>Sheet Data Quality Notice:</span>
             </div>
             {payload.meta.dataQualityWarnings > 0 && (
               <span>
                 {payload.meta.dataQualityWarnings}{' '}
                 {payload.meta.dataQualityWarnings === 1 ? 'row has' : 'rows have'} value
-                discrepancies (hover the amber icon in the Date column for details).
+                discrepancies (hover the indicator in the Date column for details).
               </span>
             )}
             {payload.meta.skippedSummaryRows > 0 && (
@@ -215,26 +231,26 @@ export default function App() {
         {/* Filter Bar */}
         <section
           aria-label="Filters"
-          className="bg-white border border-[#cfd1df]/80 rounded-2xl p-3.5 shadow-2xs flex flex-wrap items-center gap-3"
+          className="bg-white border border-[#cfd1df] rounded-2xl p-3.5 shadow-2xs flex flex-wrap items-center gap-3"
         >
           <div className="relative flex-1 min-w-[200px]">
-            <Search className="w-3.5 h-3.5 text-[#273070]/50 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-[#4a5494] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search counsellor or remarks..."
-              className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#f5f7fb] border border-[#cfd1df] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#273070]/20 focus:border-[#273070]"
+              className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#eef0f8]/60 border border-[#cfd1df] rounded-xl text-[#1b2254] placeholder:text-[#8f93b4] focus:outline-none focus:ring-2 focus:ring-[#273070]/25 focus:border-[#273070]"
             />
           </div>
 
           <div className="flex items-center gap-2 text-xs">
-            <Users className="w-3.5 h-3.5 text-[#273070]/60 shrink-0" />
+            <Users className="w-3.5 h-3.5 text-[#273070] shrink-0" />
             <select
               value={counsellor}
               onChange={(e) => setCounsellor(e.target.value)}
               aria-label="Filter by counsellor"
-              className="bg-[#f5f7fb] border border-[#cfd1df] rounded-xl px-2.5 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#273070]/20 focus:border-[#273070] cursor-pointer"
+              className="bg-[#eef0f8]/60 border border-[#cfd1df] rounded-xl px-2.5 py-1.5 text-xs font-medium text-[#273070] focus:outline-none focus:ring-2 focus:ring-[#273070]/25 focus:border-[#273070] cursor-pointer"
             >
               <option value="ALL">All Counsellors ({counsellorOptions.length})</option>
               {counsellorOptions.map((name) => (
@@ -246,21 +262,21 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <Calendar className="w-3.5 h-3.5 text-[#273070]/60 shrink-0" />
+            <Calendar className="w-3.5 h-3.5 text-[#273070] shrink-0" />
             <input
               type="date"
               value={dateFrom}
               onChange={(e) => setDateFrom(e.target.value)}
               aria-label="From date"
-              className="bg-[#f5f7fb] border border-[#cfd1df] rounded-xl px-2.5 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#273070]/20 focus:border-[#273070]"
+              className="bg-[#eef0f8]/60 border border-[#cfd1df] rounded-xl px-2.5 py-1.5 text-xs text-[#273070] focus:outline-none focus:ring-2 focus:ring-[#273070]/25 focus:border-[#273070]"
             />
-            <span className="text-slate-400">to</span>
+            <span className="text-[#8f93b4] font-medium">to</span>
             <input
               type="date"
               value={dateTo}
               onChange={(e) => setDateTo(e.target.value)}
               aria-label="To date"
-              className="bg-[#f5f7fb] border border-[#cfd1df] rounded-xl px-2.5 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#273070]/20 focus:border-[#273070]"
+              className="bg-[#eef0f8]/60 border border-[#cfd1df] rounded-xl px-2.5 py-1.5 text-xs text-[#273070] focus:outline-none focus:ring-2 focus:ring-[#273070]/25 focus:border-[#273070]"
             />
           </div>
 
@@ -268,7 +284,7 @@ export default function App() {
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium text-[#273070] hover:bg-[#eef0f8] bg-[#eef0f8]/60 transition cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-[#273070] hover:bg-[#1b2254] transition cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Reset
