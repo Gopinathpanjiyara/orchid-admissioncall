@@ -7,14 +7,14 @@ export default function CounsellorLeaderboard({
   onSelectCounsellor,
 }) {
   return (
-    <section className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs">
+    <section className="bg-white border border-[#cfd1df]/80 rounded-2xl p-5 shadow-2xs">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-[#eaf8ed] text-[#32b34a] flex items-center justify-center">
             <Award className="w-4 h-4" />
           </div>
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">Counsellor Performance</h2>
+            <h2 className="text-sm font-semibold text-[#273070]">Counsellor Performance</h2>
             <p className="text-xs text-slate-500">
               Ranked by admissions & revenue · click a counsellor to filter
             </p>
@@ -24,7 +24,7 @@ export default function CounsellorLeaderboard({
           <button
             type="button"
             onClick={() => onSelectCounsellor('ALL')}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 hover:text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#273070] hover:bg-[#eef0f8] bg-[#eef0f8]/70 px-2.5 py-1 rounded-lg cursor-pointer"
           >
             <Filter className="w-3.5 h-3.5" />
             Clear counsellor filter
@@ -49,17 +49,17 @@ export default function CounsellorLeaderboard({
                 }
                 className={`text-left rounded-xl border p-4 transition cursor-pointer ${
                   isActive
-                    ? 'border-indigo-500 bg-indigo-50/40 ring-2 ring-indigo-500/15'
-                    : 'border-slate-200 hover:border-slate-300 bg-slate-50/40'
+                    ? 'border-[#273070] bg-[#eef0f8]/60 ring-2 ring-[#273070]/15'
+                    : 'border-[#cfd1df]/80 hover:border-[#273070]/40 bg-[#f5f7fb]/60'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2 mb-3">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-200/80 text-slate-700 text-[11px] font-semibold shrink-0">
+                      <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#273070] text-white text-[11px] font-semibold shrink-0">
                         {idx + 1}
                       </span>
-                      <span className="font-semibold text-sm text-slate-900 truncate">
+                      <span className="font-semibold text-sm text-[#273070] truncate">
                         {c.counsellorName}
                       </span>
                     </div>
@@ -68,23 +68,23 @@ export default function CounsellorLeaderboard({
                       {formatNumber(c.totalDials)} dials ({c.connectRate}% conn.)
                     </div>
                   </div>
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-[11px] font-semibold tabular-nums shrink-0">
+                  <span className="px-2 py-0.5 rounded-full bg-[#eaf8ed] text-[#238636] border border-[#32b34a]/30 text-[11px] font-semibold tabular-nums shrink-0">
                     {c.admissionsDone} adm.
                   </span>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 text-xs mb-3 tabular-nums">
-                  <div className="bg-white rounded-lg border border-slate-200/70 px-2.5 py-1.5">
+                  <div className="bg-white rounded-lg border border-[#cfd1df]/60 px-2.5 py-1.5">
                     <div className="text-[10px] text-slate-400">Interested</div>
                     <div className="font-semibold text-slate-800">{formatNumber(c.interestedLeads)}</div>
                   </div>
-                  <div className="bg-white rounded-lg border border-slate-200/70 px-2.5 py-1.5">
+                  <div className="bg-white rounded-lg border border-[#cfd1df]/60 px-2.5 py-1.5">
                     <div className="text-[10px] text-slate-400">Fees Recd.</div>
-                    <div className="font-semibold text-emerald-700">{formatCurrency(c.feesReceived)}</div>
+                    <div className="font-semibold text-[#238636]">{formatCurrency(c.feesReceived)}</div>
                   </div>
-                  <div className="bg-white rounded-lg border border-slate-200/70 px-2.5 py-1.5">
+                  <div className="bg-white rounded-lg border border-[#cfd1df]/60 px-2.5 py-1.5">
                     <div className="text-[10px] text-slate-400">Revenue</div>
-                    <div className="font-semibold text-slate-800">{formatCurrency(c.revenueGenerated)}</div>
+                    <div className="font-semibold text-[#273070]">{formatCurrency(c.revenueGenerated)}</div>
                   </div>
                 </div>
 
@@ -93,9 +93,9 @@ export default function CounsellorLeaderboard({
                     <span>Fee collection progress</span>
                     <span className="font-medium text-slate-700">{c.collectionRate}%</span>
                   </div>
-                  <div className="h-1.5 w-full bg-slate-200/80 rounded-full overflow-hidden">
+                  <div className="h-1.5 w-full bg-[#cfd1df]/60 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-emerald-500 rounded-full"
+                      className="h-full bg-[#32b34a] rounded-full"
                       style={{ width: `${Math.min(100, c.collectionRate)}%` }}
                     />
                   </div>

@@ -61,10 +61,10 @@ export default function CallLogTable({ records, summary }) {
   }, [records, sortBy, sortDir]);
 
   return (
-    <section className="bg-white border border-slate-200/90 rounded-2xl shadow-2xs overflow-hidden">
-      <div className="px-5 py-4 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+    <section className="bg-white border border-[#cfd1df]/80 rounded-2xl shadow-2xs overflow-hidden">
+      <div className="px-5 py-4 border-b border-[#cfd1df]/60 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-sm font-semibold text-slate-900">Daily Call Log</h2>
+          <h2 className="text-sm font-semibold text-[#273070]">Daily Call Log</h2>
           <p className="text-xs text-slate-500">
             Showing {formatNumber(records.length)}{' '}
             {records.length === 1 ? 'record' : 'records'} from sheet
@@ -75,7 +75,7 @@ export default function CallLogTable({ records, summary }) {
       <div className="overflow-x-auto">
         <table className="w-full text-xs border-collapse">
           <thead>
-            <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
+            <tr className="bg-[#f4f6fb] border-b border-[#cfd1df]/80 text-[#273070]">
               {COLUMNS.map((col) => {
                 const active = sortBy === col.key;
                 return (
@@ -88,19 +88,19 @@ export default function CallLogTable({ records, summary }) {
                     <button
                       type="button"
                       onClick={() => toggleSort(col.key)}
-                      className={`inline-flex items-center gap-1 hover:text-slate-900 cursor-pointer ${
+                      className={`inline-flex items-center gap-1 hover:text-[#1d2458] cursor-pointer ${
                         col.align === 'right' ? 'flex-row-reverse' : ''
                       }`}
                     >
                       <span>{col.label}</span>
                       {active ? (
                         sortDir === 'asc' ? (
-                          <ArrowUp className="w-3 h-3 text-indigo-600" />
+                          <ArrowUp className="w-3 h-3 text-[#273070]" />
                         ) : (
-                          <ArrowDown className="w-3 h-3 text-indigo-600" />
+                          <ArrowDown className="w-3 h-3 text-[#273070]" />
                         )
                       ) : (
-                        <ArrowUpDown className="w-3 h-3 text-slate-400" />
+                        <ArrowUpDown className="w-3 h-3 text-[#273070]/40" />
                       )}
                     </button>
                   </th>
@@ -149,7 +149,7 @@ export default function CallLogTable({ records, summary }) {
                     <span
                       className={`inline-flex px-1.5 py-0.5 rounded-md font-medium ${
                         row.connectRate >= 55
-                          ? 'bg-emerald-50 text-emerald-700'
+                          ? 'bg-[#eaf8ed] text-[#238636]'
                           : row.connectRate >= 40
                             ? 'bg-amber-50 text-amber-700'
                             : 'bg-rose-50 text-rose-700'
@@ -158,7 +158,7 @@ export default function CallLogTable({ records, summary }) {
                       {row.connectRate}%
                     </span>
                   </td>
-                  <td className="py-2.5 px-3 text-right tabular-nums font-medium text-sky-700">
+                  <td className="py-2.5 px-3 text-right tabular-nums font-medium text-[#3c499c]">
                     {formatNumber(row.interestedLeads)}
                   </td>
                   <td className="py-2.5 px-3 text-right tabular-nums text-slate-700">
@@ -167,16 +167,16 @@ export default function CallLogTable({ records, summary }) {
                   <td className="py-2.5 px-3 text-right tabular-nums text-slate-700">
                     {formatNumber(row.callbacks)}
                   </td>
-                  <td className="py-2.5 px-3 text-right tabular-nums font-semibold text-emerald-700">
+                  <td className="py-2.5 px-3 text-right tabular-nums font-semibold text-[#238636]">
                     {formatNumber(row.admissionsDone)}
                   </td>
                   <td className="py-2.5 px-3 text-right tabular-nums text-amber-700">
                     {formatNumber(row.pendingAdmissions)}
                   </td>
-                  <td className="py-2.5 px-3 text-right tabular-nums font-medium text-emerald-700 whitespace-nowrap">
+                  <td className="py-2.5 px-3 text-right tabular-nums font-medium text-[#238636] whitespace-nowrap">
                     {formatCurrency(row.feesReceived)}
                   </td>
-                  <td className="py-2.5 px-3 text-right tabular-nums font-semibold text-slate-900 whitespace-nowrap">
+                  <td className="py-2.5 px-3 text-right tabular-nums font-semibold text-[#273070] whitespace-nowrap">
                     {formatCurrency(row.revenueGenerated)}
                   </td>
                   <td className="py-2.5 px-3 min-w-[180px] max-w-[280px]">
@@ -199,7 +199,7 @@ export default function CallLogTable({ records, summary }) {
 
           {sortedRecords.length > 0 && (
             <tfoot>
-              <tr className="bg-slate-50 border-t border-slate-200 font-semibold text-slate-900 tabular-nums">
+              <tr className="bg-[#f4f6fb] border-t border-[#cfd1df]/80 font-semibold text-[#273070] tabular-nums">
                 <td className="py-2.5 px-3">Total</td>
                 <td className="py-2.5 px-3 text-slate-500 font-normal">
                   {sortedRecords.length} {sortedRecords.length === 1 ? 'row' : 'rows'}
@@ -208,20 +208,20 @@ export default function CallLogTable({ records, summary }) {
                 <td className="py-2.5 px-3 text-right">{formatNumber(summary.connectedCalls)}</td>
                 <td className="py-2.5 px-3 text-right">{formatNumber(summary.notResponded)}</td>
                 <td className="py-2.5 px-3 text-right">{summary.connectRate}%</td>
-                <td className="py-2.5 px-3 text-right text-sky-700">
+                <td className="py-2.5 px-3 text-right text-[#3c499c]">
                   {formatNumber(summary.interestedLeads)}
                 </td>
                 <td className="py-2.5 px-3 text-right">
                   {formatNumber(summary.followUpsCompleted)}
                 </td>
                 <td className="py-2.5 px-3 text-right">{formatNumber(summary.callbacks)}</td>
-                <td className="py-2.5 px-3 text-right text-emerald-700">
+                <td className="py-2.5 px-3 text-right text-[#238636]">
                   {formatNumber(summary.admissionsDone)}
                 </td>
                 <td className="py-2.5 px-3 text-right text-amber-700">
                   {formatNumber(summary.pendingAdmissions)}
                 </td>
-                <td className="py-2.5 px-3 text-right text-emerald-700 whitespace-nowrap">
+                <td className="py-2.5 px-3 text-right text-[#238636] whitespace-nowrap">
                   {formatCurrency(summary.feesReceived)}
                 </td>
                 <td className="py-2.5 px-3 text-right whitespace-nowrap">

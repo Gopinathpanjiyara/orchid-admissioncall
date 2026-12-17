@@ -30,14 +30,14 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
       label: 'Total Dials',
       value: summary.totalDials,
       rateLabel: summary.totalDials > 0 ? '100% baseline' : '0% baseline',
-      barColor: 'bg-indigo-600',
+      barColor: 'bg-[#273070]',
       pct: summary.totalDials > 0 ? 100 : 0,
     },
     {
       label: 'Connected Calls',
       value: summary.connectedCalls,
       rateLabel: `${calcRate(summary.connectedCalls, summary.totalDials)}% connect`,
-      barColor: 'bg-sky-500',
+      barColor: 'bg-[#4f5db3]',
       pct: calcRate(summary.connectedCalls, summary.totalDials),
     },
     {
@@ -51,7 +51,7 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
       label: 'Admissions Done',
       value: summary.admissionsDone,
       rateLabel: `${calcRate(summary.admissionsDone, summary.interestedLeads)}% of interested`,
-      barColor: 'bg-emerald-500',
+      barColor: 'bg-[#32b34a]',
       pct: calcRate(summary.admissionsDone, summary.totalDials),
     },
   ];
@@ -61,25 +61,25 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
   return (
     <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
       {/* Daily Performance Chart */}
-      <div className="lg:col-span-7 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs flex flex-col">
+      <div className="lg:col-span-7 bg-white border border-[#cfd1df]/80 rounded-2xl p-5 shadow-2xs flex flex-col">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">Daily Call & Conversion Trend</h2>
+            <h2 className="text-sm font-semibold text-[#273070]">Daily Call & Conversion Trend</h2>
             <p className="text-xs text-slate-500">
               Dials, connected calls, and interested leads per day
             </p>
           </div>
           <div className="flex items-center gap-3 text-[11px] text-slate-600">
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-xs bg-indigo-500" />
+              <span className="w-2.5 h-2.5 rounded-xs bg-[#273070]" />
               Total Dials
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-xs bg-sky-400" />
+              <span className="w-2.5 h-2.5 rounded-xs bg-[#5a67b8]" />
               Connected
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-xs bg-emerald-500" />
+              <span className="w-2.5 h-2.5 rounded-xs bg-[#32b34a]" />
               Interested
             </span>
           </div>
@@ -127,9 +127,9 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
                 const gap = 4;
 
                 const bars = [
-                  { val: day.totalDials, color: '#6366f1' },
-                  { val: day.connectedCalls, color: '#38bdf8' },
-                  { val: day.interestedLeads, color: '#10b981' },
+                  { val: day.totalDials, color: '#273070' },
+                  { val: day.connectedCalls, color: '#5a67b8' },
+                  { val: day.interestedLeads, color: '#32b34a' },
                 ];
                 const groupWidth = bars.length * barWidth + (bars.length - 1) * gap;
                 const startX = centerX - groupWidth / 2;
@@ -205,7 +205,7 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
                     <span>Connect: {hoveredDay.connectRate}%</span>
                     <span>Admissions: {hoveredDay.admissionsDone}</span>
                     <span>Pending: {hoveredDay.pendingAdmissions}</span>
-                    <span className="font-medium text-emerald-700">
+                    <span className="font-medium text-[#238636]">
                       Rev: {formatCurrency(hoveredDay.revenueGenerated)}
                     </span>
                   </div>
@@ -221,14 +221,14 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
       </div>
 
       {/* Conversion Funnel */}
-      <div className="lg:col-span-5 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs flex flex-col justify-between">
+      <div className="lg:col-span-5 bg-white border border-[#cfd1df]/80 rounded-2xl p-5 shadow-2xs flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between gap-2 mb-4">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">Admission Call Funnel</h2>
+              <h2 className="text-sm font-semibold text-[#273070]">Admission Call Funnel</h2>
               <p className="text-xs text-slate-500">Stage progression & yield from dials</p>
             </div>
-            <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-[11px] font-medium tabular-nums">
+            <span className="px-2.5 py-1 rounded-full bg-[#eaf8ed] text-[#238636] border border-[#32b34a]/30 text-[11px] font-medium tabular-nums">
               {summary.overallDialToAdmissionRate}% net yield
             </span>
           </div>
@@ -259,21 +259,21 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
         </div>
 
         <div className="mt-5 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-xl bg-slate-50 p-2.5">
+          <div className="rounded-xl bg-[#f5f7fb] p-2.5">
             <div className="text-[11px] text-slate-500">Not Responded</div>
-            <div className="text-sm font-semibold text-slate-800 tabular-nums mt-0.5">
+            <div className="text-sm font-semibold text-[#273070] tabular-nums mt-0.5">
               {formatNumber(summary.notResponded)}
             </div>
           </div>
-          <div className="rounded-xl bg-slate-50 p-2.5">
+          <div className="rounded-xl bg-[#f5f7fb] p-2.5">
             <div className="text-[11px] text-slate-500">Pending Adm.</div>
             <div className="text-sm font-semibold text-amber-700 tabular-nums mt-0.5">
               {formatNumber(summary.pendingAdmissions)}
             </div>
           </div>
-          <div className="rounded-xl bg-slate-50 p-2.5">
+          <div className="rounded-xl bg-[#eaf8ed]/60 p-2.5">
             <div className="text-[11px] text-slate-500">Fee Collection</div>
-            <div className="text-sm font-semibold text-emerald-700 tabular-nums mt-0.5">
+            <div className="text-sm font-semibold text-[#238636] tabular-nums mt-0.5">
               {summary.collectionRate}%
             </div>
           </div>

@@ -17,7 +17,7 @@ export default function KpiStrip({ summary }) {
       badgeTone: 'indigo',
       subtext: `${formatNumber(summary.connectedCalls)} connected · ${formatNumber(summary.notResponded)} unanswered`,
       icon: PhoneCall,
-      iconBg: 'bg-indigo-50 text-indigo-600',
+      iconBg: 'bg-[#eef0f8] text-[#273070]',
     },
     {
       label: 'Interested Leads',
@@ -26,7 +26,7 @@ export default function KpiStrip({ summary }) {
       badgeTone: 'sky',
       subtext: `From ${formatNumber(summary.connectedCalls)} connected calls`,
       icon: UserCheck,
-      iconBg: 'bg-sky-50 text-sky-600',
+      iconBg: 'bg-[#eef0f8] text-[#3c499c]',
     },
     {
       label: 'Follow-ups & Callbacks',
@@ -44,7 +44,7 @@ export default function KpiStrip({ summary }) {
       badgeTone: 'emerald',
       subtext: `${formatNumber(summary.pendingAdmissions)} pending admissions`,
       icon: GraduationCap,
-      iconBg: 'bg-emerald-50 text-emerald-600',
+      iconBg: 'bg-[#eaf8ed] text-[#32b34a]',
     },
     {
       label: 'Fees Received',
@@ -53,7 +53,7 @@ export default function KpiStrip({ summary }) {
       badgeTone: 'emerald',
       subtext: `${formatCurrency(summary.pendingFees)} pending collection`,
       icon: IndianRupee,
-      iconBg: 'bg-emerald-50 text-emerald-600',
+      iconBg: 'bg-[#eaf8ed] text-[#32b34a]',
     },
     {
       label: 'Revenue Generated',
@@ -62,16 +62,16 @@ export default function KpiStrip({ summary }) {
       badgeTone: 'violet',
       subtext: `Across ${formatNumber(summary.admissionsDone)} confirmed admissions`,
       icon: TrendingUp,
-      iconBg: 'bg-violet-50 text-violet-600',
+      iconBg: 'bg-[#eef0f8] text-[#273070]',
     },
   ];
 
   const badgeStyles = {
-    indigo: 'bg-indigo-50 text-indigo-700 border-indigo-200/70',
-    sky: 'bg-sky-50 text-sky-700 border-sky-200/70',
+    indigo: 'bg-[#eef0f8] text-[#273070] border-[#cfd1df]',
+    sky: 'bg-[#f0f3fb] text-[#3c499c] border-[#cfd1df]',
     amber: 'bg-amber-50 text-amber-700 border-amber-200/70',
-    emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200/70',
-    violet: 'bg-violet-50 text-violet-700 border-violet-200/70',
+    emerald: 'bg-[#eaf8ed] text-[#238636] border-[#32b34a]/30',
+    violet: 'bg-[#eef0f8] text-[#273070] border-[#cfd1df]',
   };
 
   return (
@@ -81,7 +81,7 @@ export default function KpiStrip({ summary }) {
         return (
           <div
             key={card.label}
-            className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-2xs hover:border-slate-300 transition"
+            className="bg-white border border-[#cfd1df]/80 rounded-2xl p-4 shadow-2xs hover:border-[#273070]/40 transition"
           >
             <div className="flex items-center justify-between gap-2 mb-3">
               <span className="text-xs font-medium text-slate-500">{card.label}</span>
@@ -89,7 +89,7 @@ export default function KpiStrip({ summary }) {
                 <Icon className="w-4 h-4" />
               </span>
             </div>
-            <div className="text-2xl font-semibold text-slate-900 tabular-nums tracking-tight mb-2">
+            <div className="text-2xl font-semibold text-[#273070] tabular-nums tracking-tight mb-2">
               {card.value}
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
