@@ -29,9 +29,9 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
     {
       label: 'Total Dials',
       value: summary.totalDials,
-      rateLabel: '100% baseline',
+      rateLabel: summary.totalDials > 0 ? '100% baseline' : '0% baseline',
       barColor: 'bg-indigo-600',
-      pct: 100,
+      pct: summary.totalDials > 0 ? 100 : 0,
     },
     {
       label: 'Connected Calls',
@@ -248,7 +248,9 @@ export default function AnalyticsCharts({ dailySeries, summary }) {
                 <div className="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
                   <div
                     className={`h-full rounded-full ${stage.barColor} transition-all duration-300`}
-                    style={{ width: `${Math.min(100, Math.max(stage.value > 0 ? 4 : 0, stage.pct))}%` }}
+                    style={{
+                      width: `${stage.value > 0 ? Math.min(100, Math.max(4, stage.pct)) : 0}%`,
+                    }}
                   />
                 </div>
               </div>
